@@ -57,6 +57,7 @@ class SinglyLinkedList:
             prev = current
             current = current.next
             position += 1
+
         #Llegando a la posición
         #Estoy al final?
         if current is None:
@@ -66,21 +67,33 @@ class SinglyLinkedList:
             return
 
         #Si llegamos a una posicion intermedia
-        #🚧 TODO: Pendiente de terminar 🚧
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+
+    def print_list(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
 
 def main():
     #Creando una instancia de una lista enlazada
     my_list = SinglyLinkedList()
-    #Agregar elementos a la lista
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
 
-    #Recorrer la lista
-    for value in my_list.head.iter():
-        print(f"{value},", end="")
-    print()
+    #Agregar elementos a la lista
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker's yeast")
+    my_list.append("Sugar")
+    my_list.append("Eggs")
+
+    #Imprimiendo lista
+    my_list.print_list()
+
+    print("\n--- Insertando dato intermedio ---")
+
+    my_list.append_at_location("Salt", 2)
+    my_list.print_list()
 
 #Evaluo el valor de __name__
 if __name__ == "__main__":
