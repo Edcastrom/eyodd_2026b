@@ -38,6 +38,7 @@ class SinglyLinkedList:
     #[1,2,3]
     #size = 3
     def append_at_location(self, data, index):
+
         if index < 1 or index > self.size + 1:
             raise IndexError(f"Indice {index} fuera de rango")
         
@@ -77,6 +78,47 @@ class SinglyLinkedList:
         new_node.next = current
         prev.next = new_node
         self.size += 1
+    
+    #Borrando el primer elemento de la lista
+    def delete_first_node(self):
+        #Esta la lista vacia?
+        if self.head is None:
+            print("Lista vacia, no se puede elminar nodo")
+            return None
+        #La lista no esta vacia
+        deleted_data = self.head.data
+        self.head = self.head.next
+        #Quedo la lista vacia ahora?
+        if self.head is None:
+            self.tail = None
+        #Acualizando propiedad size
+        self.size -= 1
+        #Retornamos el dato del nodo que borramos
+        return deleted_data
+
+    #Borrando el último elemento de la lista
+    def delete_last_node(self):
+        #Si la lista esta vacia, no se puede borrar
+        if self.head is None:
+            print("La lista vacia, no puedo eliminar último nodo")
+        return None
+        #Si la lista tiene solo un elemento
+        if self.head.next is None:
+            deleted_data = self.head.data
+            self.head = None
+            self.tail = None
+            self.size -= 1
+            return deleted_data
+        #Cuando la lista tiene más de un nodo
+        current = self.head
+        #recorremos
+        while current.next.next:
+            current = current.next
+        delete_data = current.next.data
+        current.next = None
+        self.tail = current
+        self.size -= 1
+        return deleted_data
 
     def print_list(self):
         current = self.head
@@ -93,6 +135,9 @@ def main():
     my_list.append("Fresh baker's yeast")
     my_list.append("Sugar")
     my_list.append("Eggs")
+
+    #Borrando el primer nodo
+    my_list.delete_first_node()
 
     #Imprimiendo lista
     my_list.print_list()
