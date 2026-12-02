@@ -53,6 +53,7 @@ class SinglyLinkedList:
                 self.tail = new_node
             #Incremento en 1 el tamaño
             self.size += 1
+            return
 
         #Creando variables de control
         #para las inserciones intermedias
@@ -101,7 +102,7 @@ class SinglyLinkedList:
         #Si la lista esta vacia, no se puede borrar
         if self.head is None:
             print("La lista vacia, no puedo eliminar último nodo")
-        return None
+            return None
         #Si la lista tiene solo un elemento
         if self.head.next is None:
             deleted_data = self.head.data
@@ -114,7 +115,7 @@ class SinglyLinkedList:
         #recorremos
         while current.next.next:
             current = current.next
-        delete_data = current.next.data
+        deleted_data = current.next.data
         current.next = None
         self.tail = current
         self.size -= 1
